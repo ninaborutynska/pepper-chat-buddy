@@ -2,9 +2,9 @@
 
 Chat Buddy is an AI companion on the Pepper robot for lonely older people in care homes. It talks with residents, remembers what matters to them and steers them back to people and activities.
 
-**Group:** Dylan, Nina, Majed, Evaldas, Domilė
-**Supervisor:** Bob Tuynman
-**Partner:** Experimenteerhuis, Zoetermeer
+- **Group:** Dylan, Nina, Majed, Evaldas, Domilė
+- **Supervisor:** Bob Tuynman
+- **Partner:** Experimenteerhuis, Zoetermeer
 
 ## Folders
 
