@@ -31,6 +31,8 @@ PIECE_SECONDS = 0.1        # the mic hands us a new piece every 0.1 seconds
 LOUD_ENOUGH = 0.003        # volume above this counts as talking (raise it if noise triggers it)
 PAUSE_SECONDS = 0.8        # this long quiet = end of your sentence
 MAX_SECONDS = 5            # never wait longer than this, in case nobody pauses (like a TV interview)
+# Names Whisper should expect, so it does not write "Peppa" instead of "Pepper"
+EXPECTED_NAMES = ["Pepper", "Riet", "Ingrid", "Chat Buddy"]
 # Part of the mic's name: "C920" = Logitech webcam, "Arctis" = headset
 # You can also pick it when starting:  python live.py small Arctis
 MIC_NAME = sys.argv[2] if len(sys.argv) > 2 else "C920"
@@ -84,7 +86,9 @@ with sd.InputStream(device=MIC, samplerate=SAMPLE_RATE, channels=1, dtype="float
                 # beam_size=1 = take the first good guess instead of comparing 5, which is faster
                 # no_repeat_ngram_size=3 = never repeat the same 3 words, so it cannot get stuck saying "S- S- S- S-"
                 parts, _ = model.transcribe(audio, language=LANGUAGE, vad_filter=True, beam_size=1,
-                                            no_repeat_ngram_size=3)
+                                            no_repeat_ngram_size=3,
+                                            # a hint sentence with the names, so Whisper spells them right
+                                            initial_prompt="A conversation with " + ", ".join(EXPECTED_NAMES) + ".")
                 text = " ".join(p.text for p in parts).strip()
                 if text:
                     # the number shows how long Whisper needed, so you can see the speed

@@ -55,6 +55,9 @@ say("Hello Riet!")
 
 ## Known problems
 
-- Names go wrong ("Flossie Dickey" became "lossy diggy").
+- Names go wrong ("Flossie Dickey" became "lossy diggy", "Pepper" became "Peppa").
+  Partly fixed: `EXPECTED_NAMES` in `pepper_speech.py` and `live.py` tells Whisper which names to expect.
+  With it, Domile's voice note gave "Pepper" instead of "Peppa". Add residents' first names there.
 - Quiet speech or speech from far away is often missed.
+- Tested on WhatsApp voice notes from Nina and Domile: almost word for word, under 1 s each.
 - Not tested on the real Pepper yet (planned for 11 Dec at the Experimenteerhuis).

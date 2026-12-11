@@ -54,6 +54,10 @@ PAUSE_SECONDS = 1.0          # this long quiet = end of a sentence (older people
 MAX_SECONDS = 10             # longest sentence we wait for
 PEPPER_RECORD_SECONDS = 5    # Pepper's mic: how long it listens each turn
 
+# Names Whisper should expect. Without this it wrote "Peppa" instead of "Pepper".
+# Add residents' and family names here (first names only, no surnames).
+EXPECTED_NAMES = ["Pepper", "Riet", "Ingrid", "Chat Buddy"]
+
 PEPPER_IP = os.environ.get("PEPPER_IP", "")
 PEPPER_USER = "nao"          # the normal user name on Pepper
 PEPPER_PASSWORD = os.environ.get("PEPPER_PASSWORD", "")
@@ -71,6 +75,8 @@ def to_text(audio):
         vad_filter=True,            # skip noise, so it does not invent words like "You"
         beam_size=1,                # first good guess, faster
         no_repeat_ngram_size=3,     # cannot get stuck repeating "S- S- S-"
+        # a hint sentence with the names, so Whisper spells them right
+        initial_prompt="A conversation with " + ", ".join(EXPECTED_NAMES) + ".",
     )
     return " ".join(p.text for p in parts).strip()
 
